@@ -3,6 +3,7 @@
   import {
     Calendar as CalendarBase,
     configureGlobalMomentLocale,
+    getObsidianFirstDayOfWeek,
   } from "src/lib/calendar-ui";
   import type { ICalendarSource } from "src/lib/calendar-ui";
   import { onDestroy } from "svelte";
@@ -34,10 +35,19 @@
     onContextMenuWeek
   }: Props = $props();
 
-  function getToday(settings: ISettings) {
+  // Obsidian's "First day of week" setting has no change event: remember the
+  // value last applied, and the heartbeat re-applies the locale if it changes.
+  let obsidianFirstDay = getObsidianFirstDayOfWeek();
+
+  function applyLocale(settings: ISettings) {
+    obsidianFirstDay = getObsidianFirstDayOfWeek();
     configureGlobalMomentLocale(settings.localeOverride, settings.weekStart);
     dailyNotes.reindex();
     weeklyNotes.reindex();
+  }
+
+  function getToday(settings: ISettings) {
+    applyLocale(settings);
     return window.moment();
   }
 
@@ -57,6 +67,10 @@
   // One-minute heartbeat for current-day styling; metadata refreshes separately.
   let heartbeat = setInterval(() => {
     const wasViewingCurrentMonth = displayedMonth.isSame(today, "month");
+    if (getObsidianFirstDayOfWeek() !== obsidianFirstDay) {
+      applyLocale($settings);
+    }
+    // A fresh moment carries the updated locale data, which redraws the grid.
     today = window.moment();
 
     // Check against the old date so we can detect a month rollover.

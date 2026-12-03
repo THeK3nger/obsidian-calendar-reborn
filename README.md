@@ -24,7 +24,7 @@ The plugin reads your Daily Note settings to know your date format, your daily n
 
 ## Settings
 
-- **Start week on [default: locale]**: Configure the Calendar view to show Sunday or Monday as the first day of the week. Choosing 'locale' will set the start day to be whatever is the default for your chosen locale (`Settings > About > Language`)
+- **Start week on [default: same as Obsidian]**: Configure the first day of the week in the Calendar view. By default it follows Obsidian's **First day of week** setting (`Settings > General`, Obsidian 1.16+); if that isn't set, it uses the default for your locale. Pick a specific day to override both. (Known issue: Obsidian doesn't notify plugins when this setting changes, so the calendar can take up to a minute to update.)
 - **Words per Dot [default: 250]**: Starting in version 1.3, dots reflect the word count of your files. By default, each dot represents 250 words, you can change that value to whatever you want. Set this to `0` to disable the word count entirely. **Note:** There is a max of 5 dots so that the view doesn't get too big!
 - **Confirm before creating new note [default: on]**: If you don't like that a modal prompts you before creating a new daily note, you can turn it off.
 - **Show Week Number [default: off]**: Enable this to add a new column to the calendar view showing the [Week Number](https://en.wikipedia.org/wiki/Week#Week_numbering). Clicking on these cells will open your **weekly note**, if weekly notes are enabled.
@@ -108,7 +108,7 @@ If you close the calendar widget (right-clicking on the panel nav and clicking c
 
 ### How do I have the calendar start on Monday?
 
-From the Settings menu, you can toggle "Start week on Monday".
+On Obsidian 1.16 or later, set **First day of week** to Monday in `Settings > General`: the calendar follows it. You can also pick Monday under "Start week on" in the Calendar settings.
 
 ### How do I include "unformatted" words in my weekly note filenames?
 

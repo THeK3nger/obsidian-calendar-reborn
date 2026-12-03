@@ -54,6 +54,19 @@ const weekdays = [
   "saturday",
 ];
 
+/**
+ * Obsidian's "First day of week" setting (Settings → General, since 1.16)
+ * as a moment `dow` (0 = Sunday). There is no API for it: Obsidian keeps an
+ * ISO weekday (1 = Monday … 7 = Sunday) in app-wide localStorage. Returns
+ * null when it is unset, on older versions, or for a value we don't know.
+ */
+export function getObsidianFirstDayOfWeek(): number | null {
+  const isoWeekday = Number(window.localStorage.getItem("first-day-of-week"));
+  return Number.isInteger(isoWeekday) && isoWeekday >= 1 && isoWeekday <= 7
+    ? isoWeekday % 7
+    : null;
+}
+
 function overrideGlobalMomentWeekStart(weekStart: IWeekStartOption): void {
   const { moment } = window;
   const currentLocale = moment.locale();
@@ -70,7 +83,10 @@ function overrideGlobalMomentWeekStart(weekStart: IWeekStartOption): void {
 
   if (weekStart === "locale") {
     moment.updateLocale(currentLocale, {
-      week: window._bundledLocaleWeekSpec,
+      week: {
+        ...window._bundledLocaleWeekSpec,
+        dow: getObsidianFirstDayOfWeek() ?? window._bundledLocaleWeekSpec.dow,
+      },
     });
   } else {
     moment.updateLocale(currentLocale, {

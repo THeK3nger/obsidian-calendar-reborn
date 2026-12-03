@@ -2,6 +2,7 @@ import { PluginSettingTab } from "obsidian";
 import type { App, SettingDefinitionItem } from "obsidian";
 import { appHasDailyNotesPluginLoaded } from "src/lib/daily-notes";
 import type { IPeriodicNoteConfig } from "src/lib/daily-notes";
+import { getObsidianFirstDayOfWeek } from "src/lib/calendar-ui";
 import type { ILocaleOverride, IWeekStartOption } from "src/lib/calendar-ui";
 
 import { DEFAULT_WORDS_PER_DOT } from "src/constants";
@@ -77,8 +78,13 @@ function weekStartOptions(): Record<string, string> {
   const localeWeekStartNum =
     window._bundledLocaleWeekSpec?.dow ?? moment.localeData().firstDayOfWeek();
 
+  const obsidianWeekStartNum = getObsidianFirstDayOfWeek();
+
   const options: Record<string, string> = {
-    locale: `Locale default (${localizedWeekdays[localeWeekStartNum]})`,
+    locale:
+      obsidianWeekStartNum === null
+        ? `Locale default (${localizedWeekdays[localeWeekStartNum]})`
+        : `Same as Obsidian (${localizedWeekdays[obsidianWeekStartNum]})`,
   };
   localizedWeekdays.forEach((day, i) => {
     options[weekdays[i]] = day;
@@ -221,7 +227,7 @@ export class CalendarSettingsTab extends PluginSettingTab {
           },
           {
             name: "Start week on",
-            desc: "Choose what day of the week to start. Select 'Locale default' to use the default specified by moment.js.",
+            desc: "Choose what day of the week to start. The first option follows Obsidian's 'First day of week' setting (Settings → General) when it is set, and your locale otherwise.",
             control: {
               type: "dropdown",
               key: "weekStart",

@@ -3,5 +3,8 @@ import type { ICalendarSource, IDot, IDayMetadata } from "./types";
 
 export { Calendar };
 export type { ICalendarSource, IDot, IDayMetadata };
-export { configureGlobalMomentLocale } from "./localization";
+export {
+  configureGlobalMomentLocale,
+  getObsidianFirstDayOfWeek,
+} from "./localization";
 export type { ILocaleOverride, IWeekStartOption } from "./localization";
