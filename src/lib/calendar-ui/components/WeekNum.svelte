@@ -40,8 +40,11 @@
         <!-- Pointer-driven cell (hover preview, context menu), same as Day. -->
         <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
         <div
-        class="{`week-num ${metadata.classes.join(' ')}`}"
-        class:active={selectedId === getDateUID(days[0], 'week')}
+        class={[
+          "week-num",
+          metadata.classes,
+          { active: selectedId === getDateUID(days[0], 'week') },
+        ]}
         onclick={onClick && ((e) => onClick(startOfWeek, isMetaPressed(e)))}
         oncontextmenu={onContextMenu && ((e) => onContextMenu(days[0], e))}
         onpointerover={onHover &&

@@ -70,7 +70,7 @@
   }
 </script>
 
-<div id="calendar-container" class="container" class:is-mobile={isMobile}>
+<div id="calendar-container" class={["container", { "is-mobile": isMobile }]}>
   <Nav
     today={today}
     displayedMonth={displayedMonth}
@@ -86,7 +86,7 @@
         <col />
       {/if}
       {#each month[1].days as date}
-        <col class:weekend={isWeekend(date)} />
+        <col class={{ weekend: isWeekend(date) }} />
       {/each}
     </colgroup>
     <thead>

@@ -50,21 +50,19 @@
   }
 </script>
 
-<div class="nav" class:is-mobile={isMobile}>
+<div class={["nav", { "is-mobile": isMobile }]}>
   <!-- Keyboard users reset the month with the "today" button below. -->
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
   <h3 class="title" onclick={resetDisplayedMonth}>
     <!-- Keyboard users open periodic notes with the plugin's commands. -->
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <span
-      class="month"
-      class:is-clickable={!!onClickMonth}
+      class={["month", { "is-clickable": !!onClickMonth }]}
       onclick={(e) => onClickPeriod(e, onClickMonth)}
     >{displayedMonth.format("MMM")}</span>
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <span
-      class="year"
-      class:is-clickable={!!onClickYear}
+      class={["year", { "is-clickable": !!onClickYear }]}
       onclick={(e) => onClickPeriod(e, onClickYear)}
     >{displayedMonth.format("YYYY")}</span>
   </h3>

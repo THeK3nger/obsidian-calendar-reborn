@@ -19,9 +19,7 @@
 </script>
 
 <div
-  class="arrow"
-  class:is-mobile={isMobile}
-  class:right={direction === 'right'}
+  class={["arrow", { "is-mobile": isMobile, right: direction === 'right' }]}
   role="button"
   tabindex="0"
   onclick={onClick}

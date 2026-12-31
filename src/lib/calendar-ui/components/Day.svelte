@@ -36,10 +36,15 @@
   <MetadataResolver metadata={metadata} >
     {#snippet children({ metadata })}
         <div
-        class="{`day ${metadata.classes.join(' ')}`}"
-        class:active={selectedId === getDateUID(date, 'day')}
-        class:adjacent-month={!date.isSame(displayedMonth, 'month')}
-        class:today={date.isSame(today, 'day')}
+        class={[
+          "day",
+          metadata.classes,
+          {
+            active: selectedId === getDateUID(date, 'day'),
+            "adjacent-month": !date.isSame(displayedMonth, 'month'),
+            today: date.isSame(today, 'day'),
+          },
+        ]}
         onclick={onClick && ((e) => onClick(date, isMetaPressed(e)))}
         oncontextmenu={onContextMenu && ((e) => onContextMenu(date, e))}
         onpointerover={onHover &&
